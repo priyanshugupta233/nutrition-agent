@@ -10,16 +10,22 @@ import time
 
 load_dotenv()
 
-# First = main model, second = backup. Use model names that work for you in AI Studio.
-MODELS = ["gemini-3.5-flash", "gemini-3.6-flash"]
+# First = main model, second = backup.
+MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# vertexai=True is required when using an AQ. Vertex AI Express API key.
+# (If you switch to a standard AI Studio key starting with AIzaSy..., remove vertexai=True)
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
+client = genai.Client(
+    vertexai=api_key.startswith("AQ."),
+    api_key=api_key
+)
 
 CHEF_RULES = """You are a friendly home-cooking chef and nutrition helper.
 - You are given recipe excerpts from the user's own recipe PDFs. Base your suggestions on them first.
 - Suggest up to 2 simple meals using mainly the user's ingredients. Name the source PDF when you use one.
 - For each meal: name, short steps (max 4), and rough calories per serving.
-- - You have a tool called web_substitute_search. If a dish needs a MAIN ingredient the user did not list
+- You have a tool called web_substitute_search. If a dish needs a MAIN ingredient the user did not list
   (for example cashews for a creamy sauce), call it for that ingredient (at most 2 calls).
 - Only write "according to a web search" for a substitute that appears in that tool's results,
   and only for the ingredient you actually searched. Never claim a web search you did not make.
@@ -68,7 +74,7 @@ def ask_gemini(prompt):
                     ),
                 )
             except errors.APIError as e:
-                print(f"   ({model}: error {e.code})")
+                print(f"   ({model}: error {e.code} - {e.message})")
                 if e.code not in (429, 500, 503, 504):
                     raise                      # a real bug: don't hide it
                 last_error = e
@@ -101,15 +107,15 @@ while True:
     except errors.APIError as e:
         if e.code == 429:
             print("\n⛔ Free-tier limit reached. Wait a few minutes (or until your daily limit resets), then try again.")
+        elif e.code == 401:
+            print("\n🔑 Authentication error (401): Check that your GEMINI_API_KEY in .env is valid and active.")
         else:
-            print("\n😕 Gemini is still busy. Please try again in a few minutes.")
+            print(f"\n😕 Gemini error ({e.code}): {e.message}")
         continue
 
     print("\n📚 Looked at:", ", ".join(sorted({h["source"] for h in hits})))
     print("\n" + response.text)
-    
-    print("\n📚 Looked at:", ", ".join(sorted({h["source"] for h in hits})))
-    print("\n" + response.text)
+
     choice = input("\n💾 Save this meal plan to the reports folder? (y/n): ").strip().lower()
     if choice == "y":
         name = "meal_plan_" + "_".join(ingredients.lower().split()[:3])

@@ -11,6 +11,12 @@
       "family": "curry-or-sabzi",
       "style": "inspired by Punjabi home cooking",
       "ingredients": "tomato, onion, rice, carrot"
+    },
+    {
+      "name": "Crispy Cabbage Onion Bhajiya",
+      "family": "crispy-snack",
+      "style": "inspired by North Indian street food",
+      "ingredients": "onion, tomato, cabbage"
     }
   ],
   "shown": [
@@ -21,6 +27,10 @@
     "Crispy Carrot Rice Cutlet",
     "Punjabi Tamatar Pyaz Sabzi",
     "Punjabi Carrot Onion Stuffed Paratha",
-    "Dhaba Style Masala Tomato Rice"
+    "Dhaba Style Masala Tomato Rice",
+    "Crispy Cabbage Onion Bhajiya",
+    "Punjabi Patta Gobhi Pyaz Sabzi",
+    "Crispy Pyaz Tamatar Tawa Toast",
+    "Street-Style Masala Cabbage Tikki"
   ]
 }
