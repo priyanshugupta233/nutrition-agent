@@ -11,8 +11,8 @@ An intelligent AI nutrition assistant designed to bridge the gap between dietary
 
 ## 🛠️ Tech Stack
 - **Language:** Python
-- **AI / LLM:** [e.g., Google Gemini / OpenAI / Groq]
-- **Framework:** [e.g., LangChain / CrewAI / Streamlit]
+- **AI / LLM:** e.g., Google Gemini / OpenAI / Groq
+- **Framework:** e.g., LangChain / CrewAI / Streamlit
 
 ## 🚀 Getting Started
 1. **Clone the repository:**
@@ -27,7 +27,7 @@ An intelligent AI nutrition assistant designed to bridge the gap between dietary
 3. **Configure environment variables:**
    Create a `.env` file in the root directory and add your API key:
    ```env
-   API_KEY=AQ.Ab8RN6LBVaBhUdHlG6fpjFKSYGnzc4XyAmX2V-_2_G8Tbp5VTA
+   API_KEY=
    ```
 4. **Run the agent:**
    ```bash
