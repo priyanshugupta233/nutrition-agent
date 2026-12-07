@@ -27,7 +27,7 @@ An intelligent AI nutrition assistant designed to bridge the gap between dietary
 3. **Configure environment variables:**
    Create a `.env` file in the root directory and add your API key:
    ```env
-   API_KEY=your_api_key_here
+   API_KEY=AQ.Ab8RN6LBVaBhUdHlG6fpjFKSYGnzc4XyAmX2V-_2_G8Tbp5VTA
    ```
 4. **Run the agent:**
    ```bash
