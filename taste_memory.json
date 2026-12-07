@@ -1,0 +1,26 @@
+{
+  "liked": [
+    {
+      "name": "Street-Style Stuffed Paneer Tikki",
+      "family": "special",
+      "style": "inspired by North Indian chaat stalls",
+      "ingredients": "potatoes, tomato, cabbage, paneer, cheese, chillies"
+    },
+    {
+      "name": "Punjabi Tamatar Pyaz Sabzi",
+      "family": "curry-or-sabzi",
+      "style": "inspired by Punjabi home cooking",
+      "ingredients": "tomato, onion, rice, carrot"
+    }
+  ],
+  "shown": [
+    "Crispy Cabbage and Paneer Pakoda",
+    "Quick Aloo Tomato Street Sabzi",
+    "Crispy Paneer Cheese Toast",
+    "Street-Style Stuffed Paneer Tikki",
+    "Crispy Carrot Rice Cutlet",
+    "Punjabi Tamatar Pyaz Sabzi",
+    "Punjabi Carrot Onion Stuffed Paratha",
+    "Dhaba Style Masala Tomato Rice"
+  ]
+}
